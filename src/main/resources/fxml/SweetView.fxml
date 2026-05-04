@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.app.sweetgift.ui.controller.SweetViewController">
+    
+    <!-- Top - Елементи керування -->
+    <top>
+        <HBox spacing="10" styleClass="toolbar-strip">
+            <Button text="➕ Додати" onAction="#handleAddSweet"/>
+            <Button text="✏️ Редагувати" onAction="#handleEditSweet"/>
+            <Button text="🗑 Видалити" onAction="#handleDeleteSweet" styleClass="delete-button"/>
+            <Separator orientation="VERTICAL"/>
+            <Label text="Пошук:" style="-fx-alignment: CENTER_LEFT;"/>
+            <TextField fx:id="searchField" prefWidth="200" promptText="Назва або виробник..."/>
+            <Button text="🔍 Пошук" onAction="#handleSearch" styleClass="search-button"/>
+            <Separator orientation="VERTICAL"/>
+            <ComboBox fx:id="typeFilterComboBox" promptText="Всі типи" onAction="#handleFilter" prefWidth="130"/>
+            <Separator orientation="VERTICAL"/>
+            <Label text="Сортувати:" style="-fx-alignment: CENTER_LEFT;"/>
+            <ComboBox fx:id="sortComboBox" promptText="Без сортування" onAction="#handleSort" prefWidth="165"/>
+            <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </top>
+    
+    <!-- Center - Таблиця цукерок -->
+    <center>
+        <TableView fx:id="sweetTableView" editable="false">
+            <columns>
+                <TableColumn fx:id="nameColumn"         text="Назва"           prefWidth="150"/>
+                <TableColumn fx:id="manufacturerColumn" text="Виробник"       prefWidth="120"/>
+                <TableColumn fx:id="typeColumn"         text="Тип"             prefWidth="100"/>
+                <TableColumn fx:id="weightColumn"       text="Вага (г)"         prefWidth="80"/>
+                <TableColumn fx:id="sugarColumn"        text="Цукор (%)"        prefWidth="80"/>
+                <TableColumn fx:id="caloriesColumn"     text="Ккал (на 100г)"    prefWidth="90"/>
+                <TableColumn fx:id="priceColumn"        text="Ціна (грн)"       prefWidth="80"/>
+                <TableColumn fx:id="descriptionColumn"  text="Опис"             prefWidth="200" visible="false"/>
+            </columns>
+        </TableView>
+    </center>
+    
+    <!-- Bottom - Стрічка статусу -->
+    <bottom>
+        <HBox spacing="5" styleClass="status-bar">
+            <Label fx:id="countLabel" text="Всього: 0" style="-fx-font-weight: bold; -fx-text-fill: #6d28d9;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" text="Готово" style="-fx-text-fill: #6b7280;"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

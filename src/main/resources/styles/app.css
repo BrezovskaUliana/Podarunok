@@ -1,0 +1,608 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Sweet Gift Application — Main Stylesheet
+   Palette: warm pink/purple candy theme with light background
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Root & Base ─────────────────────────────────────────────────────────── */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-base: #f5f0f8;
+    -fx-background: #f5f0f8;
+    -sg-accent:      #8b5cf6;
+    -sg-accent-dark: #6d28d9;
+    -sg-accent-soft: #ede9fe;
+    -sg-pink:        #ec4899;
+    -sg-pink-soft:   #fce7f3;
+    -sg-success:     #10b981;
+    -sg-warning:     #f59e0b;
+    -sg-danger:      #ef4444;
+    -sg-text:        #1e1b4b;
+    -sg-text-muted:  #6b7280;
+    -sg-border:      #d8b4fe;
+    -sg-surface:     #ffffff;
+}
+
+/* ─── BorderPane / Scene Background ──────────────────────────────────────── */
+.border-pane, BorderPane {
+    -fx-background-color: #f5f0f8;
+}
+
+/* ─── MenuBar ─────────────────────────────────────────────────────────────── */
+.menu-bar {
+    -fx-background-color: linear-gradient(to right, #6d28d9, #8b5cf6);
+    -fx-padding: 0 8 0 8;
+}
+
+.menu-bar .menu {
+    -fx-background-color: transparent;
+    -fx-padding: 4 12 4 12;
+}
+
+.menu-bar .menu .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.menu-bar .menu:hover,
+.menu-bar .menu:focused,
+.menu-bar .menu:showing {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-background-radius: 4;
+}
+
+.context-menu {
+    -fx-background-color: white;
+    -fx-border-color: #d8b4fe;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 3);
+    -fx-text-fill: #1e1b4b;
+}
+
+.menu-item {
+    -fx-padding: 6 16 6 16;
+    -fx-text-fill: #1e1b4b;
+    -fx-background-color: transparent;
+}
+
+.menu-item:hover,
+.menu-item:focused {
+    -fx-background-color: #ede9fe;
+}
+
+.menu-item .label,
+.context-menu .menu-item .label,
+.context-menu .menu-item > .label {
+    -fx-text-fill: #1e1b4b;
+    -fx-font-size: 13px;
+}
+
+.menu-item:hover .label,
+.menu-item:focused .label {
+    -fx-text-fill: #4c1d95;
+}
+
+.menu-item:disabled .label {
+    -fx-text-fill: #9ca3af;
+}
+
+.context-menu .separator .line {
+    -fx-border-color: #e9d5ff;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ─── TabPane ─────────────────────────────────────────────────────────────── */
+.tab-pane {
+    -fx-background-color: #f5f0f8;
+    -fx-tab-min-height: 36px;
+}
+
+.tab-pane > .tab-header-area {
+    -fx-background-color: #ede9fe;
+    -fx-padding: 4 0 0 8;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: #ddd6fe;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 6 18 6 18;
+    -fx-border-color: transparent;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: #d8b4fe #d8b4fe white #d8b4fe;
+    -fx-border-width: 2 1 0 1;
+    -fx-border-radius: 6 6 0 0;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab > .tab-container > .tab-label {
+    -fx-text-fill: #4c1d95;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected > .tab-container > .tab-label {
+    -fx-text-fill: #6d28d9;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: #f5f0f8;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* ─── Buttons ─────────────────────────────────────────────────────────────── */
+.button {
+    -fx-background-color: linear-gradient(to bottom, #8b5cf6, #7c3aed);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 6 16 6 16;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(109,40,217,0.3), 4, 0, 0, 2);
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom, #7c3aed, #6d28d9);
+    -fx-effect: dropshadow(gaussian, rgba(109,40,217,0.5), 6, 0, 0, 3);
+}
+
+.button:pressed {
+    -fx-background-color: #5b21b6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);
+    -fx-translate-y: 1;
+}
+
+/* Кнопка "Пошук" — рожевий акцент */
+.search-button {
+    -fx-background-color: linear-gradient(to bottom, #ec4899, #db2777);
+}
+
+.search-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #db2777, #be185d);
+}
+
+/* Кнопка "Видалити" — червоний */
+.delete-button {
+    -fx-background-color: linear-gradient(to bottom, #f87171, #ef4444);
+}
+
+.delete-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #ef4444, #dc2626);
+}
+
+/* Кнопка другорядна */
+.button-secondary {
+    -fx-background-color: #ede9fe;
+    -fx-text-fill: #6d28d9;
+    -fx-border-color: #d8b4fe;
+    -fx-border-width: 1;
+    -fx-effect: none;
+}
+
+.button-secondary:hover {
+    -fx-background-color: #ddd6fe;
+}
+
+/* ─── TableView ───────────────────────────────────────────────────────────── */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #d8b4fe;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #6d28d9, #7c3aed);
+    -fx-background-radius: 7 7 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 8 12 8 12;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.table-view .filler {
+    -fx-background-color: linear-gradient(to bottom, #6d28d9, #7c3aed);
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: #f3e8ff;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 2 0 2 0;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #faf7ff;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #ede9fe;
+    -fx-border-color: #d8b4fe;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #4c1d95;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #f3e8ff;
+}
+
+.table-cell {
+    -fx-padding: 6 12 6 12;
+    -fx-text-fill: #1e1b4b;
+    -fx-font-size: 12px;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #a78bfa;
+    -fx-font-style: italic;
+    -fx-font-size: 13px;
+}
+
+/* ─── TextField ───────────────────────────────────────────────────────────── */
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #d8b4fe;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 5 10 5 10;
+    -fx-text-fill: #1e1b4b;
+    -fx-font-size: 12px;
+}
+
+.text-field:focused {
+    -fx-border-color: #7c3aed;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(139,92,246,0.3), 4, 0, 0, 0);
+}
+
+.text-field:hover {
+    -fx-border-color: #a78bfa;
+}
+
+.password-field {
+    -fx-background-color: white;
+    -fx-border-color: #d8b4fe;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 5 10 5 10;
+    -fx-font-size: 12px;
+}
+
+.password-field:focused {
+    -fx-border-color: #7c3aed;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(139,92,246,0.3), 4, 0, 0, 0);
+}
+
+/* ─── ComboBox ────────────────────────────────────────────────────────────── */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #d8b4fe;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.combo-box:focused {
+    -fx-border-color: #7c3aed;
+    -fx-border-width: 2;
+}
+
+.combo-box .list-cell {
+    -fx-padding: 4 10 4 10;
+    -fx-text-fill: #1e1b4b;
+}
+
+.combo-box-popup .list-view {
+    -fx-border-color: #d8b4fe;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 3);
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #ede9fe;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #ddd6fe;
+    -fx-text-fill: #4c1d95;
+}
+
+/* ─── Label ───────────────────────────────────────────────────────────────── */
+.label {
+    -fx-text-fill: #1e1b4b;
+    -fx-font-size: 12px;
+}
+
+/* ─── TitledPane ──────────────────────────────────────────────────────────── */
+.titled-pane {
+    -fx-background-color: white;
+    -fx-border-color: #e9d5ff;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 4, 0, 0, 2);
+}
+
+.titled-pane > .title {
+    -fx-background-color: linear-gradient(to right, #7c3aed, #a78bfa);
+    -fx-background-radius: 7 7 0 0;
+    -fx-padding: 8 16 8 16;
+}
+
+.titled-pane > .title .text {
+    -fx-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.titled-pane > .title > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.titled-pane > .title > .arrow-button > .arrow {
+    -fx-background-color: white;
+}
+
+.titled-pane > *.content {
+    -fx-background-color: white;
+    -fx-padding: 12;
+    -fx-background-radius: 0 0 7 7;
+}
+
+/* ─── ScrollPane ──────────────────────────────────────────────────────────── */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane > .corner {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .track {
+    -fx-background-color: #f3e8ff;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #c4b5fd;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #a78bfa;
+}
+
+/* ─── SplitPane ───────────────────────────────────────────────────────────── */
+.split-pane {
+    -fx-background-color: #f5f0f8;
+    -fx-padding: 0;
+}
+
+.split-pane-divider {
+    -fx-background-color: #d8b4fe;
+    -fx-padding: 0 2 0 2;
+}
+
+/* ─── Status Bar (bottom HBox) ────────────────────────────────────────────── */
+.status-bar {
+    -fx-background-color: linear-gradient(to right, #ede9fe, #f5f0f8);
+    -fx-border-color: #d8b4fe;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 6 12 6 12;
+}
+
+/* ─── Separator ───────────────────────────────────────────────────────────── */
+.separator .line {
+    -fx-border-color: #e9d5ff;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ─── CheckBox ────────────────────────────────────────────────────────────── */
+.check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #d8b4fe;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #7c3aed;
+    -fx-border-color: #6d28d9;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+.check-box .label {
+    -fx-text-fill: #1e1b4b;
+}
+
+/* ─── Dialog / Alert ──────────────────────────────────────────────────────── */
+.dialog-pane {
+    -fx-background-color: white;
+    -fx-border-color: #d8b4fe;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 20, 0, 0, 6);
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: linear-gradient(to right, #6d28d9, #8b5cf6);
+    -fx-background-radius: 9 9 0 0;
+    -fx-padding: 14 20 14 20;
+}
+
+.dialog-pane > .header-panel > .label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane > .content {
+    -fx-padding: 16;
+}
+
+.dialog-pane > .button-bar > .container {
+    -fx-padding: 8 16 12 16;
+    -fx-background-color: #f9f7ff;
+    -fx-background-radius: 0 0 9 9;
+}
+
+/* ─── ListView (used in add-sweet dialog) ─────────────────────────────────── */
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #d8b4fe;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.list-cell {
+    -fx-background-color: white;
+    -fx-padding: 6 12 6 12;
+    -fx-text-fill: #1e1b4b;
+    -fx-font-size: 12px;
+    -fx-border-color: #f3e8ff;
+    -fx-border-width: 0 0 1 0;
+}
+
+.list-cell:odd {
+    -fx-background-color: #faf7ff;
+}
+
+.list-cell:selected {
+    -fx-background-color: #ede9fe;
+    -fx-text-fill: #4c1d95;
+}
+
+.list-cell:hover {
+    -fx-background-color: #f3e8ff;
+}
+
+/* ─── HBox toolbar strips ─────────────────────────────────────────────────── */
+.toolbar-strip {
+    -fx-background-color: linear-gradient(to bottom, #faf7ff, #ede9fe);
+    -fx-border-color: #e9d5ff;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 8 12 8 12;
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+}
+
+/* ─── VBox panel headers ──────────────────────────────────────────────────── */
+.panel-header {
+    -fx-background-color: linear-gradient(to right, #7c3aed, #a78bfa);
+    -fx-padding: 8 14 8 14;
+}
+
+.panel-header-label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+/* ─── Dashboard cards ─────────────────────────────────────────────────────── */
+.stat-card {
+    -fx-padding: 12;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-spacing: 5;
+}
+
+.stat-card-title {
+    -fx-font-weight: bold;
+}
+
+.stat-card-value {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.stat-card-purple {
+    -fx-background-color: #ede9fe;
+    -fx-border-color: #d8b4fe;
+}
+
+.stat-card-purple .stat-card-title {
+    -fx-text-fill: #6d28d9;
+}
+
+.stat-card-purple .stat-card-value {
+    -fx-text-fill: #4c1d95;
+}
+
+.stat-card-pink {
+    -fx-background-color: #fce7f3;
+    -fx-border-color: #f9a8d4;
+}
+
+.stat-card-pink .stat-card-title {
+    -fx-text-fill: #be185d;
+}
+
+.stat-card-pink .stat-card-value {
+    -fx-text-fill: #9d174d;
+}
+
+.stat-card-green {
+    -fx-background-color: #d1fae5;
+    -fx-border-color: #86efac;
+}
+
+.stat-card-green .stat-card-title {
+    -fx-text-fill: #065f46;
+}
+
+.stat-card-green .stat-card-value {
+    -fx-text-fill: #064e3b;
+}
+
+.stat-card-amber {
+    -fx-background-color: #fef3c7;
+    -fx-border-color: #fcd34d;
+}
+
+.stat-card-amber .stat-card-title {
+    -fx-text-fill: #92400e;
+}
+
+.stat-card-amber .stat-card-value {
+    -fx-text-fill: #78350f;
+}

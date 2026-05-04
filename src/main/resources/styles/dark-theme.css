@@ -1,0 +1,211 @@
+/* Dark theme — loaded after app.css to override light colours */
+
+.root {
+    -fx-background-color: #1a1729;
+    -fx-text-fill: #e5e7eb;
+}
+
+/* ── Menu Bar ──────────────────────────────────────────────────────────────── */
+.menu-bar {
+    -fx-background-color: linear-gradient(to right, #0f0d23, #1e1b4b);
+    -fx-border-color: #3b2f8a;
+}
+.menu-bar .label { -fx-text-fill: #e5e7eb; }
+.menu-bar .menu:hover,
+.menu-bar .menu:showing { -fx-background-color: #3b2f8a; }
+
+.context-menu {
+    -fx-background-color: #1e1b4b;
+    -fx-border-color: #4c1d95;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.7), 12, 0, 0, 4);
+}
+.menu-item { -fx-background-color: transparent; }
+.menu-item .label,
+.context-menu .menu-item .label,
+.context-menu .menu-item > .label { -fx-text-fill: #e5e7eb; }
+.menu-item:hover,
+.menu-item:focused { -fx-background-color: #4c1d95; }
+.menu-item:hover .label,
+.menu-item:focused .label { -fx-text-fill: #ffffff; }
+.menu-item:disabled .label { -fx-text-fill: #6b7280; }
+.context-menu .separator .line { -fx-border-color: #3b2f8a; }
+
+/* ── Tabs ──────────────────────────────────────────────────────────────────── */
+.tab-pane { -fx-background-color: #1a1729; }
+.tab-pane > .tab-header-area { -fx-background-color: #1a1729; }
+.tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: #0f0d23; }
+.tab {
+    -fx-background-color: #2d1b6b;
+    -fx-border-color: #3b2f8a;
+}
+.tab:selected { -fx-background-color: #4c1d95; }
+.tab .tab-label { -fx-text-fill: #c4b5fd; }
+.tab:selected .tab-label { -fx-text-fill: #ffffff; -fx-font-weight: bold; }
+
+/* ── Toolbar ───────────────────────────────────────────────────────────────── */
+.toolbar-strip {
+    -fx-background-color: linear-gradient(to bottom, #1e1b4b, #1a1729);
+    -fx-border-color: #3b2f8a;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────────── */
+.button {
+    -fx-background-color: linear-gradient(to bottom, #3b2f8a, #2d1b6b);
+    -fx-text-fill: #e5e7eb;
+    -fx-border-color: #4c1d95;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.button:hover { -fx-background-color: linear-gradient(to bottom, #4c1d95, #3b2f8a); }
+.button:pressed { -fx-background-color: #6d28d9; }
+.button-secondary {
+    -fx-background-color: #1e1b4b;
+    -fx-border-color: #4c1d95;
+    -fx-text-fill: #a78bfa;
+}
+.button-secondary:hover { -fx-background-color: #2d1b6b; }
+.search-button {
+    -fx-background-color: linear-gradient(to bottom, #be185d, #9d174d);
+    -fx-text-fill: #ffffff;
+}
+.search-button:hover { -fx-background-color: linear-gradient(to bottom, #db2777, #be185d); }
+.delete-button {
+    -fx-background-color: linear-gradient(to bottom, #b91c1c, #991b1b);
+    -fx-text-fill: #ffffff;
+}
+.delete-button:hover { -fx-background-color: linear-gradient(to bottom, #dc2626, #b91c1c); }
+
+/* ── Table ─────────────────────────────────────────────────────────────────── */
+.table-view {
+    -fx-background-color: #1a1729;
+    -fx-border-color: #3b2f8a;
+    -fx-control-inner-background: #1a1729;
+    -fx-control-inner-background-alt: #1e1b4b;
+}
+.table-view .column-header {
+    -fx-background-color: linear-gradient(to bottom, #2d1b6b, #1e1b4b);
+    -fx-border-color: #3b2f8a;
+}
+.table-view .column-header .label { -fx-text-fill: #e5e7eb; -fx-font-weight: bold; }
+.table-view .column-header-background { -fx-background-color: #1e1b4b; }
+.table-view .filler { -fx-background-color: #1e1b4b; }
+.table-row-cell {
+    -fx-background-color: #1a1729;
+    -fx-border-color: transparent transparent #1e1b4b transparent;
+}
+.table-row-cell:odd  { -fx-background-color: #1e1b4b; }
+.table-row-cell:hover { -fx-background-color: #2d1b6b; }
+.table-row-cell:selected { -fx-background-color: #4c1d95; }
+.table-cell { -fx-text-fill: #d1d5db; }
+.table-row-cell:selected .table-cell { -fx-text-fill: #ffffff; }
+.table-view .placeholder .label { -fx-text-fill: #6b7280; }
+
+/* ── TextField / PasswordField ─────────────────────────────────────────────── */
+.text-field,
+.password-field {
+    -fx-background-color: #2d1b6b;
+    -fx-text-fill: #e5e7eb;
+    -fx-prompt-text-fill: #6b7280;
+    -fx-border-color: #4c1d95;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: #a78bfa;
+    -fx-background-color: #3b2f8a;
+}
+
+/* ── ComboBox ──────────────────────────────────────────────────────────────── */
+.combo-box {
+    -fx-background-color: #2d1b6b;
+    -fx-border-color: #4c1d95;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+.combo-box .list-cell { -fx-text-fill: #e5e7eb; -fx-background-color: transparent; }
+.combo-box .arrow-button { -fx-background-color: #4c1d95; }
+.combo-box-popup .list-view { -fx-background-color: #1e1b4b; -fx-border-color: #4c1d95; }
+.combo-box-popup .list-cell { -fx-background-color: #1e1b4b; -fx-text-fill: #e5e7eb; }
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:selected { -fx-background-color: #4c1d95; -fx-text-fill: #ffffff; }
+
+/* ── Labels ────────────────────────────────────────────────────────────────── */
+.label { -fx-text-fill: #d1d5db; }
+
+/* ── Status Bar ────────────────────────────────────────────────────────────── */
+.status-bar {
+    -fx-background-color: linear-gradient(to right, #0f0d23, #1a1729);
+    -fx-border-color: #3b2f8a;
+}
+
+/* ── Panel Header ──────────────────────────────────────────────────────────── */
+.panel-header { -fx-background-color: linear-gradient(to right, #2d1b6b, #4c1d95); }
+.panel-header-label { -fx-text-fill: #ffffff; }
+
+/* ── Stat Cards ────────────────────────────────────────────────────────────── */
+.stat-card { -fx-background-color: #1e1b4b; -fx-border-color: #3b2f8a; }
+.stat-card-purple { -fx-background-color: #2d1b6b; -fx-border-color: #6d28d9; }
+.stat-card-pink { -fx-background-color: #350d2e; -fx-border-color: #be185d; }
+.stat-card-green { -fx-background-color: #072317; -fx-border-color: #10b981; }
+.stat-card-amber { -fx-background-color: #2c1800; -fx-border-color: #f59e0b; }
+.stat-card-value { -fx-text-fill: #f3f4f6; }
+.stat-card-title { -fx-text-fill: #9ca3af; }
+
+/* ── TitledPane ────────────────────────────────────────────────────────────── */
+.titled-pane > .title {
+    -fx-background-color: linear-gradient(to right, #2d1b6b, #4c1d95);
+    -fx-border-color: #3b2f8a;
+}
+.titled-pane > .title > .text,
+.titled-pane > .title .label { -fx-text-fill: #ffffff; }
+.titled-pane > .content {
+    -fx-background-color: #1a1729;
+    -fx-border-color: #3b2f8a;
+}
+
+/* ── ScrollBar ─────────────────────────────────────────────────────────────── */
+.scroll-bar { -fx-background-color: #1a1729; }
+.scroll-bar .thumb { -fx-background-color: #4c1d95; -fx-background-radius: 4; }
+.scroll-bar .thumb:hover { -fx-background-color: #6d28d9; }
+.scroll-bar .track { -fx-background-color: #1e1b4b; }
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button { -fx-background-color: #1e1b4b; }
+
+/* ── ListView ──────────────────────────────────────────────────────────────── */
+.list-view {
+    -fx-background-color: #1a1729;
+    -fx-border-color: #3b2f8a;
+    -fx-control-inner-background: #1a1729;
+    -fx-control-inner-background-alt: #1e1b4b;
+}
+.list-cell { -fx-background-color: transparent; -fx-text-fill: #d1d5db; }
+.list-cell:odd { -fx-background-color: #1e1b4b; }
+.list-cell:hover { -fx-background-color: #2d1b6b; }
+.list-cell:selected { -fx-background-color: #4c1d95; -fx-text-fill: #ffffff; }
+
+/* ── Dialog ────────────────────────────────────────────────────────────────── */
+.dialog-pane { -fx-background-color: #1a1729; -fx-border-color: #4c1d95; }
+.dialog-pane > .header-panel { -fx-background-color: #2d1b6b; }
+.dialog-pane > .header-panel > .label { -fx-text-fill: #e5e7eb; }
+.dialog-pane .content.label { -fx-text-fill: #d1d5db; }
+.dialog-pane .button-bar .button {
+    -fx-background-color: linear-gradient(to bottom, #4c1d95, #3b2f8a);
+    -fx-text-fill: #e5e7eb;
+    -fx-border-color: #6d28d9;
+}
+
+/* ── Separator ─────────────────────────────────────────────────────────────── */
+.separator .line { -fx-border-color: #3b2f8a; }
+
+/* ── SplitPane ─────────────────────────────────────────────────────────────── */
+.split-pane { -fx-background-color: #1a1729; }
+.split-pane > .split-pane-divider { -fx-background-color: #3b2f8a; }
+
+/* ── CheckBox ──────────────────────────────────────────────────────────────── */
+.check-box > .box { -fx-background-color: #2d1b6b; -fx-border-color: #4c1d95; }
+.check-box:selected > .box { -fx-background-color: #6d28d9; -fx-border-color: #7c3aed; }
+.check-box > .text { -fx-fill: #d1d5db; }
+
+/* ── GridPane ──────────────────────────────────────────────────────────────── */
+.grid-pane { -fx-background-color: transparent; }

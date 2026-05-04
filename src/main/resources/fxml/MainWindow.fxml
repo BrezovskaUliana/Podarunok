@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.app.sweetgift.ui.controller.MainWindowController">
+
+    <!-- Top - Головне меню -->
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="Файл">
+                    <Menu text="Імпорт">
+                        <MenuItem text="Цукерки з JSON (.json)..."  onAction="#handleImportJSON"/>
+                        <MenuItem text="Цукерки з CSV (.csv)..."    onAction="#handleImportCSV"/>
+                        <MenuItem text="Цукерки з Excel (.xlsx)..." onAction="#handleImportExcel"/>
+                    </Menu>
+                    <Menu text="Експорт">
+                        <MenuItem text="Всі дані в JSON (.json)..."  onAction="#handleExportJSON"/>
+                        <MenuItem text="Цукерки в CSV (.csv)..."     onAction="#handleExportCSV"/>
+                        <MenuItem text="Всі дані в Excel (.xlsx)..." onAction="#handleExportExcel"/>
+                    </Menu>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Вихід" onAction="#handleExit"/>
+                </Menu>
+                <Menu text="Налаштування">
+                    <MenuItem text="Налаштування" onAction="#handlePreferences"/>
+                </Menu>
+                <Menu text="Довідка">
+                    <MenuItem text="Про програму" onAction="#handleAbout"/>
+                </Menu>
+            </MenuBar>
+        </VBox>
+    </top>
+
+    <!-- Center - Головна панель вкладок -->
+    <center>
+        <TabPane fx:id="mainTabPane" style="-fx-font-size: 12;">
+
+            <!-- Вкладка цукерок -->
+            <Tab fx:id="sweetTab" text="Цукерки" closable="false">
+                <fx:include fx:id="sweetView" source="SweetView.fxml"/>
+            </Tab>
+
+            <!-- Вкладка подарунків -->
+            <Tab fx:id="giftTab" text="Подарунки" closable="false">
+                <fx:include fx:id="giftView" source="GiftView.fxml"/>
+            </Tab>
+
+            <!-- Вкладка інструментів -->
+            <Tab fx:id="toolsTab" text="Інструменти" closable="false">
+                <fx:include fx:id="toolsView" source="ToolsView.fxml"/>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <!-- Bottom - Рядок статусу -->
+    <bottom>
+        <HBox spacing="10" styleClass="status-bar">
+            <Label text="Готово" fx:id="statusLabel" style="-fx-text-fill: #6b7280;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Sweet Gift v1.0.0" style="-fx-text-fill: #a78bfa; -fx-font-size: 11px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

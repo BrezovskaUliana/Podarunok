@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.app.sweetgift.ui.controller.ToolsViewController">
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="15" style="-fx-padding: 20;">
+
+                <!-- Пошук за вмістом цукру -->
+                <TitledPane text="🔍 Пошук цукерок за вмістом цукру" collapsible="false">
+                    <VBox spacing="10" style="-fx-padding: 12;">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Мін. цукор (%):" minWidth="130"/>
+                            <TextField fx:id="minSugarField" prefWidth="100" promptText="0"/>
+                            <Label text="Макс. цукор (%):" minWidth="130"/>
+                            <TextField fx:id="maxSugarField" prefWidth="100" promptText="100"/>
+                            <Button text="🔍 Пошук" onAction="#handleSugarSearch" styleClass="search-button"/>
+                        </HBox>
+                        <TableView fx:id="sugarSearchResultsTable" prefHeight="200">
+                            <columns>
+                                <TableColumn fx:id="sugarNameCol"  text="Назва"      prefWidth="200"/>
+                                <TableColumn fx:id="sugarValueCol" text="Цукор (%)"  prefWidth="100"/>
+                                <TableColumn fx:id="sugarTypeCol"  text="Тип"        prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </TitledPane>
+
+                <!-- Пошук за калорійністю -->
+                <TitledPane text="🔥 Пошук цукерок за калорійністю" collapsible="false">
+                    <VBox spacing="10" style="-fx-padding: 12;">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Мін. калорій:" minWidth="130"/>
+                            <TextField fx:id="minCalorieField" prefWidth="100" promptText="0"/>
+                            <Label text="Макс. калорій:" minWidth="130"/>
+                            <TextField fx:id="maxCalorieField" prefWidth="100" promptText="1000"/>
+                            <Button text="🔍 Пошук" onAction="#handleCalorieSearch" styleClass="search-button"/>
+                        </HBox>
+                        <TableView fx:id="calorieSearchResultsTable" prefHeight="200">
+                            <columns>
+                                <TableColumn fx:id="calNameCol"  text="Назва"        prefWidth="200"/>
+                                <TableColumn fx:id="calValueCol" text="Ккал (100 г)" prefWidth="120"/>
+                                <TableColumn fx:id="calTypeCol"  text="Тип"          prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </TitledPane>
+
+                <!-- Імпорт / Експорт -->
+                <TitledPane text="📤 Імпорт та Експорт даних" collapsible="false">
+                    <VBox spacing="12" style="-fx-padding: 12;">
+                        <Label text="Експорт всіх даних:" style="-fx-font-weight: bold;"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Button text="📄 Експорт JSON" onAction="#handleExportJson" styleClass="button-secondary"/>
+                            <Button text="📊 Експорт CSV" onAction="#handleExportCsv" styleClass="button-secondary"/>
+                            <Button text="📗 Експорт Excel" onAction="#handleExportExcel" styleClass="button-secondary"/>
+                        </HBox>
+                        <Label text="Імпорт цукерок:" style="-fx-font-weight: bold;"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Button text="📥 Імпорт JSON" onAction="#handleImportJson" styleClass="button-secondary"/>
+                            <Button text="📥 Імпорт CSV" onAction="#handleImportCsv" styleClass="button-secondary"/>
+                            <Button text="📥 Імпорт Excel" onAction="#handleImportExcel" styleClass="button-secondary"/>
+                        </HBox>
+                    </VBox>
+                </TitledPane>
+
+                <!-- Статистика -->
+                <TitledPane text="📊 Статистика" collapsible="false">
+                    <VBox spacing="12" style="-fx-padding: 12;">
+                        <HBox spacing="40">
+                            <VBox spacing="5" styleClass="stat-card stat-card-purple">
+                                <Label text="Всього цукерок:" styleClass="stat-card-title"/>
+                                <Label fx:id="totalSweetsLabel" text="0" styleClass="stat-card-value"/>
+                            </VBox>
+                            <VBox spacing="5" styleClass="stat-card stat-card-pink">
+                                <Label text="Всього подарунків:" styleClass="stat-card-title"/>
+                                <Label fx:id="totalGiftsLabel" text="0" styleClass="stat-card-value"/>
+                            </VBox>
+                            <VBox spacing="5" styleClass="stat-card stat-card-green">
+                                <Label text="Середній вміст цукру:" styleClass="stat-card-title"/>
+                                <Label fx:id="avgSugarLabel" text="0%" styleClass="stat-card-value"/>
+                            </VBox>
+                            <VBox spacing="5" styleClass="stat-card stat-card-amber">
+                                <Label text="Середня калорійність:" styleClass="stat-card-title"/>
+                                <Label fx:id="avgCaloriesLabel" text="0 ккал" styleClass="stat-card-value"/>
+                            </VBox>
+                        </HBox>
+                        <Label text="Розподіл за типами:" style="-fx-font-weight: bold; -fx-padding: 6 0 2 0;"/>
+                        <HBox spacing="25" alignment="CENTER_LEFT">
+                            <VBox spacing="3" alignment="CENTER">
+                                <Label text="🍫 Шоколадні" style="-fx-font-size: 11; -fx-text-fill: #6b7280;"/>
+                                <Label fx:id="countChocolateLabel" text="0" style="-fx-font-weight: bold; -fx-font-size: 18; -fx-text-fill: #7c3aed;"/>
+                            </VBox>
+                            <VBox spacing="3" alignment="CENTER">
+                                <Label text="🍭 Льодяники" style="-fx-font-size: 11; -fx-text-fill: #6b7280;"/>
+                                <Label fx:id="countHardLabel" text="0" style="-fx-font-weight: bold; -fx-font-size: 18; -fx-text-fill: #db2777;"/>
+                            </VBox>
+                            <VBox spacing="3" alignment="CENTER">
+                                <Label text="🍬 Желейні" style="-fx-font-size: 11; -fx-text-fill: #6b7280;"/>
+                                <Label fx:id="countJellyLabel" text="0" style="-fx-font-weight: bold; -fx-font-size: 18; -fx-text-fill: #059669;"/>
+                            </VBox>
+                            <VBox spacing="3" alignment="CENTER">
+                                <Label text="🍯 Нуга" style="-fx-font-size: 11; -fx-text-fill: #6b7280;"/>
+                                <Label fx:id="countNougatLabel" text="0" style="-fx-font-weight: bold; -fx-font-size: 18; -fx-text-fill: #d97706;"/>
+                            </VBox>
+                            <VBox spacing="3" alignment="CENTER">
+                                <Label text="🍊 Мармелад" style="-fx-font-size: 11; -fx-text-fill: #6b7280;"/>
+                                <Label fx:id="countMarmaladeLabel" text="0" style="-fx-font-weight: bold; -fx-font-size: 18; -fx-text-fill: #ea580c;"/>
+                            </VBox>
+                        </HBox>
+                        <HBox>
+                            <Button text="🔄 Оновити статистику" onAction="#handleRefreshStatistics" styleClass="button-secondary"/>
+                        </HBox>
+                    </VBox>
+                </TitledPane>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- Bottom - Рядок статусу -->
+    <bottom>
+        <HBox spacing="5" styleClass="status-bar">
+            <Label fx:id="statusLabel" text="Готово" style="-fx-text-fill: #6b7280;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
+

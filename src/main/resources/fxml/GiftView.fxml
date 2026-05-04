@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.app.sweetgift.ui.controller.GiftViewController">
+    
+    <!-- Top - Елементи керування -->
+    <top>
+        <HBox spacing="10" styleClass="toolbar-strip">
+            <Button text="🎁 Створити подарунок" onAction="#handleCreateGift"/>
+            <Button text="✏️ Редагувати" onAction="#handleEditGift"/>
+            <Button text="🗑 Видалити" onAction="#handleDeleteGift" styleClass="delete-button"/>
+            <Separator orientation="VERTICAL"/>
+            <Label text="Пошук:"/>
+            <TextField fx:id="searchField" prefWidth="180" promptText="Назва подарунка..."/>
+            <Button text="🔍 Пошук" onAction="#handleSearchGift" styleClass="search-button"/>
+            <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </top>
+    
+    <!-- Center - Split View with Gifts and Sweets -->
+    <center>
+        <SplitPane dividerPositions="0.5">
+            
+            <!-- Ліворуч — список подарунків -->
+            <VBox>
+                <Label text="Подарунки:" styleClass="panel-header panel-header-label"/>
+                <TableView fx:id="giftTableView" editable="false" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="giftNameColumn"   text="Назва подарунка" prefWidth="150"/>
+                        <TableColumn fx:id="sweetCountColumn" text="Цукерок"    prefWidth="65"/>
+                        <TableColumn fx:id="giftWeightColumn" text="Вага (г)"     prefWidth="80"/>
+                        <TableColumn fx:id="maxWeightColumn"  text="Макс (г)"      prefWidth="80"/>
+                        <TableColumn fx:id="statusColumn"     text="Статус"       prefWidth="90"/>
+                    </columns>
+                </TableView>
+            </VBox>
+            
+            <!-- Праворуч — деталі та вміст подарунка -->
+            <VBox>
+                <Label text="Вміст подарунка:" styleClass="panel-header panel-header-label"/>
+                <HBox spacing="10" styleClass="toolbar-strip">
+                    <Button text="➕ Додати цукерку" onAction="#handleAddSweetToGift"/>
+                    <Button text="🗑 Видалити цукерку" onAction="#handleRemoveSweetFromGift" styleClass="delete-button"/>
+                    <Separator orientation="VERTICAL"/>
+                    <ComboBox fx:id="sortComboBox" promptText="Сортувати за..." onAction="#handleSortSweets"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <HBox spacing="8" alignment="CENTER_LEFT" style="-fx-padding: 4 10 4 10; -fx-background-color: #f5f3ff;">
+                    <Label text="Заповненість:" style="-fx-font-size: 11; -fx-text-fill: #6b7280;"/>
+                    <ProgressBar fx:id="capacityBar" prefWidth="180" prefHeight="12" progress="0"/>
+                    <Label fx:id="capacityLabel" text="0 г / 0 г  (0%)" style="-fx-font-size: 11; -fx-text-fill: #4c1d95;"/>
+                </HBox>
+                <TableView fx:id="giftSweetsTableView" editable="false" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="sweetNameColumn"   text="Назва"         prefWidth="150"/>
+                        <TableColumn fx:id="typeColumn"        text="Тип"           prefWidth="100"/>
+                        <TableColumn fx:id="sweetWeightColumn" text="Вага (г)"       prefWidth="80"/>
+                        <TableColumn fx:id="sugarColumn"       text="Цукор (%)"      prefWidth="80"/>
+                        <TableColumn fx:id="caloriesColumn"    text="Ккал (100г)"    prefWidth="90"/>
+                    </columns>
+                </TableView>
+            </VBox>
+            
+        </SplitPane>
+    </center>
+    
+    <!-- Bottom - Стрічка статусу -->
+    <bottom>
+        <HBox spacing="8" styleClass="status-bar">
+            <Label fx:id="giftCountLabel" text="Подарунків: 0" style="-fx-font-weight: bold; -fx-text-fill: #6d28d9;"/>
+            <Separator orientation="VERTICAL"/>
+            <Label fx:id="weightLabel" text="Вага: 0 г" style="-fx-text-fill: #4c1d95;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" text="Готово" style="-fx-text-fill: #6b7280;"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>
